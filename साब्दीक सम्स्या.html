@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>शाब्दिक समस्या (Word Problems) अभ्यास</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to right, #fceabb, #f8b500);
+    padding: 20px;
+    color: #2c3e50;
+  }
+  h1 {
+    color: #e74c3c;
+    text-align: center;
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    animation: glow 1.5s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #e74c3c; }
+    to { text-shadow: 0 0 20px #c0392b; }
+  }
+  h2 {
+    color: #34495e;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .section {
+    background-color: #fff;
+    border-left: 6px solid #3498db;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 3px 3px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .section:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.3);
+  }
+  .formula {
+    background-color: #ecf0f1;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-weight: 500;
+  }
+  .example {
+    background-color: #f1c40f;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-weight: 500;
+    animation: fadeInExample 1s ease-in-out;
+  }
+  @keyframes fadeInExample {
+    from {opacity: 0; transform: translateX(-20px);}
+    to {opacity: 1; transform: translateX(0);}
+  }
+  input[type='number'] {
+    width: 90px;
+    padding: 7px;
+    margin-left: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: border 0.3s, box-shadow 0.3s;
+  }
+  input[type='number']:focus {
+    border: 2px solid #3498db;
+    box-shadow: 0 0 8px rgba(52,152,219,0.5);
+    outline: none;
+  }
+  button {
+    padding: 7px 14px;
+    margin-left: 10px;
+    background: linear-gradient(135deg,#3498db,#2980b9);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    box-shadow: 0 4px #2980b9;
+  }
+  button:hover {
+    background: linear-gradient(135deg,#2980b9,#3498db);
+    transform: translateY(-2px);
+    box-shadow: 0 6px #2980b9;
+  }
+  button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px #2980b9;
+  }
+  .result {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #27ae60;
+    transition: 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<h1>शाब्दिक समस्या अभ्यास</h1>
+<p style="text-align:center;">फार्मुला, उदाहरण, र अभ्यास क्षेत्र सहित इन्टरएक्टिभ अभ्यास।</p>
+
+<!-- Section 1: Profit and Loss -->
+<div class="section">
+<h2>नाफा-नोक्सान (Profit & Loss)</h2>
+<div class="formula">
+<b>फार्मुला:</b><br>
+नाफा = SP - CP<br>
+नोक्सान = CP - SP<br>
+नाफा % = (नाफा ÷ CP) × 100<br>
+नोक्सान % = (नोक्सान ÷ CP) × 100
+</div>
+<div class="example">
+<b>Example:</b> रु 500 मा सामान किनियो र 650 मा बेचियो। नाफा र नाफा % कति?<br>
+Solution: नाफा = 650-500 = 150<br>नाफा % = (150/500)*100 = 30%
+</div>
+<div class="practice">
+उत्तर: <input type="number" id="p1"> <button onclick="checkAnswer('p1',150)">जाँच</button>
+<div class="result" id="res_p1"></div>
+</div>
+</div>
+
+<!-- Section 2: Percentage -->
+<div class="section">
+<h2>प्रतिशत (Percentage)</h2>
+<div class="formula">
+<b>फार्मुला:</b><br>
+प्रतिशत = (भाग ÷ कुल) × 100<br>
+कुनै रकमको % = (प्रतिशत ÷ 100) × रकम
+</div>
+<div class="example">
+<b>Example:</b> 40 विद्यार्थी मध्ये 24 जना छात्र छन्। छात्र % कति?<br>
+Solution: (24/40)*100 = 60%
+</div>
+<div class="practice">
+उत्तर: <input type="number" id="p2"> <button onclick="checkAnswer('p2',60)">जाँच</button>
+<div class="result" id="res_p2"></div>
+</div>
+</div>
+
+<!-- Section 3: Time and Work -->
+<div class="section">
+<h2>समय र कार्य (Time & Work)</h2>
+<div class="formula">
+<b>फार्मुला:</b><br>
+A को 1 दिनको काम = 1 ÷ कुल दिन<br>
+A + B को 1 दिनको काम = 1/दिन1 + 1/दिन2<br>
+समय = बाँकी काम ÷ दैनिक काम
+</div>
+<div class="example">
+<b>Example:</b> A 6 दिनमा काम गर्छ। B 3 दिनमा। दुवैले कति दिनमा काम गर्छन्?<br>
+Solution: A 1 दिनको काम = 1/6, B = 1/3<br>दुवै = 1/6+1/3=1/2 ⇒ समय = 2 दिन
+</div>
+<div class="practice">
+उत्तर: <input type="number" id="p3"> <button onclick="checkAnswer('p3',2)">जाँच</button>
+<div class="result" id="res_p3"></div>
+</div>
+</div>
+
+<!-- Section 4: Ratio -->
+<div class="section">
+<h2>अनुपात (Ratio)</h2>
+<div class="formula">
+<b>फार्मुला:</b><br>
+1 भाग = कुल ÷ (अनुपातको जम्मा भाग)<br>
+वस्तुको भाग = प्रति भाग × अनुपात
+</div>
+<div class="example">
+<b>Example:</b> रमेश:सुरेश=3:5। रमेश 18 वर्ष छ। सुरेश कति?<br>
+1 भाग = 18 ÷ 3 = 6<br>सुरेश = 5*6 = 30 वर्ष
+</div>
+<div class="practice">
+उत्तर: <input type="number" id="p4"> <button onclick="checkAnswer('p4',30)">जाँच</button>
+<div class="result" id="res_p4"></div>
+</div>
+</div>
+
+<!-- Section 5: Average -->
+<div class="section">
+<h2>औसत (Average)</h2>
+<div class="formula">
+<b>फार्मुला:</b> औसत = जम्मा ÷ संख्या
+</div>
+<div class="example">
+<b>Example:</b> 3 विद्यार्थीको अंक 60,75,90। औसत = (60+75+90)/3=75
+</div>
+<div class="practice">
+उत्तर: <input type="number" id="p5"> <button onclick="checkAnswer('p5',75)">जाँच</button>
+<div class="result" id="res_p5"></div>
+</div>
+</div>
+
+<script>
+function checkAnswer(id, correct){
+  const val = parseFloat(document.getElementById(id).value);
+  const res = document.getElementById('res_' + id);
+  if(val === correct){
+    res.textContent = 'सही! 🎉';
+    res.style.color = '#27ae60';
+  } else {
+    res.textContent = 'गलत! सही उत्तर: ' + correct;
+    res.style.color = '#c0392b';
+  }
+}
+</script>
+
+</body>
+</html>

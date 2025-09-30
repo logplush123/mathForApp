@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>नाफा–नोक्सान | Profit–Loss Interactive</title>
+  <style>
+    :root{
+      --bg1:#0ea5e9; /* sky-500 */
+      --bg2:#a78bfa; /* violet-400 */
+      --bg3:#22c55e; /* green-500 */
+      --card:#ffffff;
+      --ink:#0f172a; /* slate-900 */
+      --muted:#475569; /* slate-600 */
+      --ring:#f59e0b; /* amber-500 */
+      --accent:#ef4444; /* red-500 */
+      --ok:#10b981; /* emerald-500 */
+      --warn:#f97316; /* orange-500 */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, "Helvetica Neue", Arial, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(255,255,255,.9), rgba(255,255,255,.6)),
+                  linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 200% 200%;
+      animation: moveBg 18s ease-in-out infinite alternate;
+    }
+    @keyframes moveBg{ to{ background-position: 100% 100% } }
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    header{
+      display:grid; gap:10px; justify-items:center; text-align:center; margin: 8px 0 20px;
+    }
+    .badge{background:rgba(255,255,255,.7); padding:6px 12px; border-radius:999px; font-weight:600; letter-spacing:.3px}
+    h1{
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height:1.1; margin:6px 0 4px; color:#0b1220; text-shadow:0 1px 0 rgba(255,255,255,.6)
+    }
+    .subtitle{color:#0b1220b0; font-weight:500}
+
+    .grid{display:grid; gap:16px}
+    @media(min-width:800px){ .grid.cols-3{grid-template-columns:repeat(3, 1fr)} }
+    @media(min-width:900px){ .grid.cols-2{grid-template-columns:repeat(2, 1fr)} }
+
+    .card{
+      background:var(--card); border-radius:20px; padding:18px 18px; box-shadow: 0 8px 24px rgba(15,23,42,.14);
+      position:relative; overflow:hidden;
+    }
+    .card::after{
+      content:""; position:absolute; inset:auto -20% -40% auto; width:140px; height:140px; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(245,158,11,.28), transparent 70%);
+      transform: translateY(10px);
+    }
+    .card h2{margin:0 0 10px; font-size:22px}
+    .muted{color:var(--muted)}
+
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#f1f5f9; font-weight:600}
+    .k{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; padding:2px 6px; border-radius:8px; background:#0ea5e90f}
+
+    .table{ width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px}
+    .table th, .table td{ padding:12px 10px; border-bottom:1px dashed #e2e8f0; text-align:left }
+    .table thead th{ background:#f8fafc; font-size:14px; text-transform:uppercase; letter-spacing:.4px }
+
+    .flex{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+
+    .btn{
+      appearance:none; border:none; outline: none; cursor:pointer; font-weight:700; letter-spacing:.2px;
+      padding:10px 14px; border-radius:14px; background:linear-gradient(180deg, #111827, #0b1220);
+      color:white; box-shadow:0 8px 18px rgba(2,6,23,.4);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow:0 12px 20px rgba(2,6,23,.45) }
+    .btn.secondary{ background:#0ea5e9; box-shadow:0 8px 18px rgba(14,165,233,.35) }
+    .btn.ghost{ background:#f1f5f9; color:#0b1220; box-shadow:none }
+
+    .input{ width:100%; padding:12px 14px; border-radius:12px; border:1.6px solid #e2e8f0; background:#ffffff; font-size:16px }
+    .input:focus{ border-color:var(--ring); outline:3px solid rgba(245,158,11,.25) }
+    label{ font-weight:600; font-size:14px; color:#0b1220d5 }
+
+    .answer{ padding:10px 12px; border-radius:12px; background:#f1f5f9; font-weight:700}
+    .ok{ color:var(--ok) }
+    .bad{ color:var(--accent) }
+
+    details{ border-radius:16px; background:#f8fafc; padding:12px 14px }
+    details > summary{ cursor:pointer; list-style:none; font-weight:700 }
+    details > summary::-webkit-details-marker{ display:none }
+
+    .ribbon{
+      position:absolute; inset:16px auto auto -64px; rotate:-28deg; padding:6px 100px; background:linear-gradient(90deg,#22c55e,#0ea5e9); color:white; font-weight:800;
+      box-shadow:0 8px 20px rgba(2,6,23,.25)
+    }
+
+    /* tiny confetti canvas on success */
+    #confetti{ position:fixed; inset:0; pointer-events:none }
+
+    .tag{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; padding:4px 8px; border-radius:999px; background:#eef2ff; color:#3730a3}
+
+    footer{ text-align:center; color:#0b1220b0; padding:18px 0 46px }
+  </style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+  <div class="container">
+    <header>
+      <span class="badge">📘 व्यापार गणित — Profit & Loss</span>
+      <h1>नाफा–नोक्सान (Profit & Loss)नोट्स</h1>
+      <div class="subtitle">सूत्र, उदाहरण, तालिका, अभ्यास र क्याल्कुलेटर — सबै एकै ठाउँमा ✨</div>
+    </header>
+
+    <section class="grid cols-3">
+      <article class="card">
+        <div class="ribbon">Basics</div>
+        <h2>१) किनबेच (Buying & Selling)</h2>
+        <p>किन्ने मूल्यलाई <span class="pill">लागत मूल्य <span class="k">CP</span></span> र बेच्ने मूल्यलाई <span class="pill">बिक्री मूल्य <span class="k">SP</span></span> भन्छौं।</p>
+        <ul class="muted">
+          <li>यदि <strong>SP &gt; CP</strong> ⇒ नाफा (Profit)</li>
+          <li>यदि <strong>SP &lt; CP</strong> ⇒ नोक्सान (Loss)</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>२) नाफा (Profit)</h2>
+        <p class="muted">सूत्र:</p>
+        <p class="pill">नाफा = SP − CP</p>
+        <p class="pill">नाफा% = (नाफा ÷ CP) × 100</p>
+      </article>
+
+      <article class="card">
+        <h2>३) नोक्सान (Loss)</h2>
+        <p class="muted">सूत्र:</p>
+        <p class="pill">नोक्सान = CP − SP</p>
+        <p class="pill">नोक्सान% = (नोक्सान ÷ CP) × 100</p>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2>🔷 सारांश तालिका</h2>
+      <div class="muted" style="margin:8px 0 10px">मुख्य अवस्थाहरू र सूत्रहरू एक नजरमा</div>
+      <div style="overflow:auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>अवस्था</th>
+              <th>सूत्र</th>
+              <th>उदाहरण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>नाफा</td>
+              <td><code>नाफा = SP − CP</code></td>
+              <td>SP=600, CP=500 ⇒ नाफा=100</td>
+            </tr>
+            <tr>
+              <td>नोक्सान</td>
+              <td><code>नोक्सान = CP − SP</code></td>
+              <td>CP=1000, SP=900 ⇒ नोक्सान=100</td>
+            </tr>
+            <tr>
+              <td>नाफा%</td>
+              <td><code>(नाफा÷CP)×100</code></td>
+              <td>100÷500×100 = 20%</td>
+            </tr>
+            <tr>
+              <td>नोक्सान%</td>
+              <td><code>(नोक्सान÷CP)×100</code></td>
+              <td>100÷1000×100 = 10%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid cols-2" style="margin-top:16px">
+      <article class="card">
+        <h2>📎 उदाहरणहरू (Solved)</h2>
+        <details open>
+          <summary>उदाहरण १: चरा — CP=500, SP=600</summary>
+          <p>नाफा = 600 − 500 = <strong>100</strong>; नाफा% = 100÷500×100 = <strong>20%</strong></p>
+        </details>
+        <details>
+          <summary>उदाहरण २: किताब — CP=1000, SP=900</summary>
+          <p>नोक्सान = 1000 − 900 = <strong>100</strong>; नोक्सान% = 100÷1000×100 = <strong>10%</strong></p>
+        </details>
+        <details>
+          <summary>उदाहरण ३: रामको किताब — CP=450, SP=540</summary>
+          <p>नाफा = 90; नाफा% = 20%</p>
+        </details>
+        <details>
+          <summary>उदाहरण ४: सीताको फोन — CP=12000, SP=10800</summary>
+          <p>नोक्सान = 1200; नोक्सान% = 10%</p>
+        </details>
+      </article>
+
+      <article class="card">
+        <h2>🧮 द्रुत क्याल्कुलेटर (CP & SP बाट)</h2>
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+          <div>
+            <label for="cp">लागत मूल्य (CP)</label>
+            <input id="cp" class="input" type="number" min="0" placeholder="जस्तै 500" />
+          </div>
+          <div>
+            <label for="sp">बिक्री मूल्य (SP)</label>
+            <input id="sp" class="input" type="number" min="0" placeholder="जस्तै 600" />
+          </div>
+          <button id="btn-calc" class="btn" style="grid-column:1/ -1">Calculate</button>
+          <div id="calc-out" class="answer" style="grid-column:1/-1">नतिजा यहाँ देखिन्छ…</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid cols-2" style="margin-top:16px">
+      <article class="card">
+        <h2>🎯 अभ्यास — Level 1 (Fixed Problems)</h2>
+        <div class="tag">Your Turn</div>
+        <ol style="padding-left:18px">
+          <li style="margin:8px 0">
+            <div>एउटा वस्तु CP=800, SP=1000। नाफा? नाफा%?</div>
+            <div class="grid" style="grid-template-columns:1fr 1fr; gap:10px; margin-top:8px">
+              <input id="p1a" class="input" placeholder="नाफा" type="number" />
+              <input id="p1b" class="input" placeholder="नाफा %" type="number" />
+              <button class="btn secondary" onclick="checkFixed(1, {profit:200, pct:25})">Check</button>
+              <div id="p1r" class="answer">—</div>
+            </div>
+          </li>
+          <li style="margin:8px 0">
+            <div>एउटा चीज CP=1200, SP=1000। नोक्सान? नोक्सान%?</div>
+            <div class="grid" style="grid-template-columns:1fr 1fr; gap:10px; margin-top:8px">
+              <input id="p2a" class="input" placeholder="नोक्सान" type="number" />
+              <input id="p2b" class="input" placeholder="नोक्सान %" type="number" />
+              <button class="btn secondary" onclick="checkFixed(2, {loss:200, pct:16.6667})">Check</button>
+              <div id="p2r" class="answer">—</div>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>🧩 अभ्यास — Level 2 (Random Generator)</h2>
+        <p class="muted">Create your own problems: CP र SP हाल्नुहोस् वा % लक्ष्य राखेर SP/CP निकाल्नुहोस्।</p>
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+          <div>
+            <label for="cp2">CP</label>
+            <input id="cp2" class="input" type="number" min="0" placeholder="उदा. 2000" />
+          </div>
+          <div>
+            <label for="sp2">SP</label>
+            <input id="sp2" class="input" type="number" min="0" placeholder="उदा. 2300" />
+          </div>
+          <button class="btn" id="btn-calc2" style="grid-column:1/-1">Profit/Loss निकाल्नुहोस्</button>
+          <div id="calc2-out" class="answer" style="grid-column:1/-1">—</div>
+        </div>
+        <hr style="margin:16px 0; border:none; border-top:1px dashed #e5e7eb"/>
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+          <div>
+            <label for="cp3">CP</label>
+            <input id="cp3" class="input" type="number" min="0" placeholder="उदा. 1500" />
+          </div>
+          <div>
+            <label for="tgtp">लक्ष्य नाफा %</label>
+            <input id="tgtp" class="input" type="number" min="0" placeholder="उदा. 15" />
+          </div>
+          <button class="btn ghost" id="btn-calc3" style="grid-column:1/-1">आवश्यक SP (नाफा) निकाल्नुहोस्</button>
+          <div id="calc3-out" class="answer" style="grid-column:1/-1">—</div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px; margin-top:12px">
+          <div>
+            <label for="cp4">CP</label>
+            <input id="cp4" class="input" type="number" min="0" placeholder="उदा. 1500" />
+          </div>
+          <div>
+            <label for="tgtL">लक्ष्य नोक्सान %</label>
+            <input id="tgtL" class="input" type="number" min="0" placeholder="उदा. 10" />
+          </div>
+          <button class="btn ghost" id="btn-calc4" style="grid-column:1/-1">आवश्यक SP (नोक्सान) निकाल्नुहोस्</button>
+          <div id="calc4-out" class="answer" style="grid-column:1/-1">—</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2>💡 टिप्स</h2>
+      <ul class="muted">
+        <li>प्रतिशत निकाल्दा सधैं <strong>CP</strong> ले भाग गर्नुहोस्।</li>
+        <li>नाफा/नोक्सानको संकेत हेर्नुहोस्: 
+          <span class="pill">SP &gt; CP ⇒ नाफा</span>
+          <span class="pill">SP &lt; CP ⇒ नोक्सान</span>
+        </li>
+        <li>गोलाइ (rounding) गर्दा दुई दशमलवसम्म राख्दा राम्रो देखिन्छ।</li>
+      </ul>
+    </section>
+
+    <footer> शुभ अध्ययन! 🎉</footer>
+  </div>
+
+<script>
+  // Utility: number formatting with max 2 decimals
+  const fmt = (x)=> (Math.round(x*100)/100).toFixed(Number.isInteger(Math.round(x)) && Math.abs(x-Math.round(x))<1e-9 ? 0 : 2).replace(/\.00$/,'');
+
+  function showConfetti(){
+    const c=document.getElementById('confetti');
+    const ctx=c.getContext('2d');
+    const W = c.width = window.innerWidth;
+    const H = c.height = window.innerHeight;
+    const N = 140; const pieces=[];
+    for(let i=0;i<N;i++){
+      pieces.push({x:Math.random()*W,y:-20-Math.random()*H, r:2+Math.random()*3, vy:1+Math.random()*3, vx:(Math.random()-.5)*2, a:Math.random()*Math.PI});
+    }
+    let frames=0;
+    function step(){
+      ctx.clearRect(0,0,W,H);
+      pieces.forEach(p=>{
+        p.y+=p.vy; p.x+=p.vx; p.a+=0.1;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a);
+        ctx.fillStyle=`hsl(${Math.random()*360},90%,60%)`;
+        ctx.fillRect(-p.r,-p.r,p.r*2,p.r*2);
+        ctx.restore();
+      });
+      frames++;
+      if(frames<140) requestAnimationFrame(step); else ctx.clearRect(0,0,W,H);
+    }
+    step();
+  }
+
+  // Quick Calculator (from CP & SP)
+  document.getElementById('btn-calc').addEventListener('click', ()=>{
+    const cp = parseFloat(document.getElementById('cp').value);
+    const sp = parseFloat(document.getElementById('sp').value);
+    const out = document.getElementById('calc-out');
+    if(isNaN(cp)||isNaN(sp)||cp<0||sp<0){ out.textContent='कृपया CP र SP को मान ठीकसँग लेख्नुहोस्।'; return; }
+    if(sp>cp){
+      const profit = sp-cp; const pct = profit/cp*100;
+      out.innerHTML = `✅ नाफा: <strong>रु ${fmt(profit)}</strong> &nbsp; | &nbsp; नाफा%: <strong>${fmt(pct)}%</strong>`;
+    }else if(sp<cp){
+      const loss = cp-sp; const pct = loss/cp*100;
+      out.innerHTML = `⚠️ नोक्सान: <strong>रु ${fmt(loss)}</strong> &nbsp; | &nbsp; नोक्सान%: <strong>${fmt(pct)}%</strong>`;
+    }else{
+      out.innerHTML = 'ℹ️ न त नाफा, न त नोक्सान (Break-even).';
+    }
+  });
+
+  // Practice Fixed Problems
+  function nearly(a,b,eps=0.02){ return Math.abs(a-b) <= Math.max(0.5, Math.abs(b)*eps); }
+  window.checkFixed = (n, truth)=>{
+    const r = document.getElementById(`p${n}r`);
+    const a = parseFloat(document.getElementById(`p${n}a`).value);
+    const b = parseFloat(document.getElementById(`p${n}b`).value);
+    if(n===1){
+      const okA = nearly(a, truth.profit);
+      const okB = nearly(b, truth.pct);
+      if(okA && okB){ r.innerHTML = '<span class="ok">शाबास! दुवै सही। 🎉</span>'; showConfetti(); }
+      else{
+        r.innerHTML = `<span class="bad">अझ प्रयास गर्नुहोस्.</span> सही उत्तर: नाफा= ${truth.profit}, नाफा%= ${fmt(truth.pct)}`;
+      }
+    }
+    if(n===2){
+      const okA = nearly(a, truth.loss);
+      const okB = nearly(b, truth.pct);
+      if(okA && okB){ r.innerHTML = '<span class="ok">उत्कृष्ट! दुवै सही। 🎉</span>'; showConfetti(); }
+      else{
+        r.innerHTML = `<span class="bad">फेरि प्रयास गर्नुहोस्.</span> सही उत्तर: नोक्सान= ${truth.loss}, नोक्सान%= ${fmt(truth.pct)}`;
+      }
+    }
+  }
+
+  // Level 2 calculators
+  document.getElementById('btn-calc2').addEventListener('click', ()=>{
+    const cp = parseFloat(document.getElementById('cp2').value);
+    const sp = parseFloat(document.getElementById('sp2').value);
+    const out = document.getElementById('calc2-out');
+    if(isNaN(cp)||isNaN(sp)||cp<0||sp<0){ out.textContent='कृपया CP र SP लेख्नुहोस्।'; return; }
+    if(sp>cp){
+      const p = sp-cp; const pct=p/cp*100;
+      out.innerHTML = `नाफा = <strong>रु ${fmt(p)}</strong> | नाफा% = <strong>${fmt(pct)}%</strong>`; showConfetti();
+    }else if(sp<cp){
+      const l = cp-sp; const pct=l/cp*100;
+      out.innerHTML = `नोक्सान = <strong>रु ${fmt(l)}</strong> | नोक्सान% = <strong>${fmt(pct)}%</strong>`;
+    }else{
+      out.textContent = 'Break-even';
+    }
+  });
+
+  document.getElementById('btn-calc3').addEventListener('click', ()=>{
+    const cp = parseFloat(document.getElementById('cp3').value);
+    const pct = parseFloat(document.getElementById('tgtp').value);
+    const out = document.getElementById('calc3-out');
+    if(isNaN(cp)||isNaN(pct)||cp<0){ out.textContent='कृपया CP र लक्ष्य % लेख्नुहोस्।'; return; }
+    const profit = cp * pct/100; const sp = cp + profit;
+    out.innerHTML = `आवश्यक SP = <strong>रु ${fmt(sp)}</strong> (नाफा = ${fmt(profit)})`;
+  });
+
+  document.getElementById('btn-calc4').addEventListener('click', ()=>{
+    const cp = parseFloat(document.getElementById('cp4').value);
+    const pct = parseFloat(document.getElementById('tgtL').value);
+    const out = document.getElementById('calc4-out');
+    if(isNaN(cp)||isNaN(pct)||cp<0){ out.textContent='कृपया CP र लक्ष्य % लेख्नुहोस्।'; return; }
+    const loss = cp * pct/100; const sp = cp - loss;
+    out.innerHTML = `आवश्यक SP = <strong>रु ${fmt(sp)}</strong> (नोक्सान = ${fmt(loss)})`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>औसत (Average) के हो?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Mukta', sans-serif;
+            background-color: #fce4ec; /* हल्का गुलाबी पृष्ठभूमि */
+            color: #880e4f; /* गाढा रातो टेक्स्ट */
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h1 {
+            color: #ad1457; /* गाढा गुलाबी */
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            color: #4a148c; /* बैजनी रङ */
+            border-bottom: 3px solid #ce93d8;
+            padding-bottom: 5px;
+            margin-top: 40px;
+            font-size: 2em;
+            animation: slideInLeft 1s ease-in-out;
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .formula {
+            background-color: #f3e5f5; /* हल्का बैजनी */
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula::before {
+            content: '➗';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8em;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .formula-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #6a1b9a;
+            z-index: 1;
+            position: relative;
+        }
+
+        .example-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .example-card {
+            background-color: #e1bee7; /* मध्यम बैजनी */
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: zoomIn 1s ease-in-out;
+            text-align: left;
+        }
+
+        .example-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .example-card h3 {
+            color: #4a148c;
+            font-size: 1.8em;
+            border-bottom: 2px solid #8e24aa;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        .practice-area {
+            margin-top: 50px;
+            text-align: left;
+            background-color: #f8bbd0; /* हल्का गुलाबी */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-in-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .practice-area h2 {
+            text-align: center;
+            color: #ad1457;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #880e4f;
+        }
+
+        .question input {
+            width: 95%;
+            padding: 12px;
+            border: 1px solid #f48fb1;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .question input:focus {
+            outline: none;
+            border-color: #ad1457;
+        }
+        
+        .submit-btn {
+            background-color: #d81b60; /* रातो-गुलाबी */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #c2185b;
+            transform: scale(1.05);
+        }
+
+        .results {
+            margin-top: 25px;
+            text-align: center;
+        }
+        
+        .result-box {
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .correct {
+            background-color: #c8e6c9; /* हरियो */
+            color: #1b5e20;
+            border: 2px solid #388e3c;
+        }
+
+        .incorrect {
+            background-color: #ffcdd2; /* रातो */
+            color: #b71c1c;
+            border: 2px solid #f44336;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎯 औसत (Average) के हो?</h1>
+    <p><strong>औसत</strong> भनेको कुनै पनि संख्याहरूको समूहमा सबै अंकहरूलाई बराबर बाँड्दा आउने मान हो। यो एउटा समूहको प्रतिनिधित्व गर्ने एउटै संख्या हो।</p>
+
+    ---
+
+    <h2 class="section-title">📊 औसत कसरी निकाल्ने?</h2>
+    <div class="formula">
+        <div class="formula-text">
+            {औसत} {सबै संख्याहरूको जम्मा}   {संख्याहरूको संख्या}
+        </div>
+    </div>
+    <p>सजिलो तरिका: सबै संख्या जोड्नुहोस्, अनि जतिवटा संख्या छन्, त्यतिले भाग गर्नुहोस्।</p>
+    
+    <div class="example-section">
+        <div class="example-card">
+            <h3>उदाहरण १:</h3>
+            <p><strong>संख्याहरू:</strong> 10, 20, 30</p>
+            <p><strong>१. जम्मा:</strong> 10 + 20 + 30 = 60</p>
+            <p><strong>२. संख्याको कुल सङ्ख्या:</strong> 3</p>
+            <p><strong>३. औसत:</strong> 60 ÷ 3 = <strong>20</strong></p>
+        </div>
+
+        <div class="example-card">
+            <h3>उदाहरण २:</h3>
+            <p><strong>अंकहरू:</strong> 45, 55, 65, 75, 85</p>
+            <p><strong>१. जम्मा:</strong> 45 + 55 + 65 + 75 + 85 = 325</p>
+            <p><strong>२. संख्याको कुल सङ्ख्या:</strong> 5</p>
+            <p><strong>३. औसत:</strong> 325 ÷ 5 = <strong>65</strong></p>
+        </div>
+    </div>
+
+    ---
+
+    <div class="practice-area">
+        <h2>✍️ आउनुहोस्, अभ्यास गरौँ!</h2>
+        <p>तलका प्रश्नहरूको उत्तर दिनुहोस् र आफ्नो उत्तर जाँच गर्नुहोस्।</p>
+        <div class="questions-list">
+            <div class="question">
+                <label for="q1">1. 5, 10, 15 को औसत कति हुन्छ?</label>
+                <input type="number" id="q1" placeholder="उत्तर लेख्नुहोस्">
+            </div>
+            <div class="question">
+                <label for="q2">2. 8, 12, 20, 10 को औसत कति हुन्छ?</label>
+                <input type="number" id="q2" placeholder="उत्तर लेख्नुहोस्">
+            </div>
+            <div class="question">
+                <label for="q3">3. 50, 60, 70, 80, 90 को औसत कति हुन्छ?</label>
+                <input type="number" id="q3" placeholder="उत्तर लेख्नुहोस्">
+            </div>
+        </div>
+        <button class="submit-btn" onclick="checkAnswers()">उत्तर जाँच गर्नुहोस्</button>
+        <div class="results" id="results"></div>
+    </div>
+</div>
+
+<script>
+    function checkAnswers() {
+        const answers = {
+            q1: 10,
+            q2: 12.5,
+            q3: 70
+        };
+        
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = ''; // पुरानो नतिजा हटाउने
+
+        let allCorrect = true;
+
+        for (let i = 1; i <= 3; i++) {
+            const input = document.getElementById('q' + i);
+            const userAnswer = parseFloat(input.value);
+            const correctAnswer = answers['q' + i];
+
+            const resultBox = document.createElement('div');
+            resultBox.classList.add('result-box');
+            
+            if (userAnswer === correctAnswer) {
+                resultBox.classList.add('correct');
+                resultBox.innerText = `प्रश्न ${i}: ✅ तपाईँको उत्तर सही छ!`;
+            } else {
+                resultBox.classList.add('incorrect');
+                resultBox.innerText = `प्रश्न ${i}: ❌ तपाईँको उत्तर गलत छ। सही उत्तर ${correctAnswer} हो।`;
+                allCorrect = false;
+            }
+            resultsDiv.appendChild(resultBox);
+        }
+
+        if (allCorrect) {
+            resultsDiv.innerHTML += '<div class="result-box correct">अति उत्तम! सबै उत्तरहरू सही छन्। 🎉</div>';
+        }
+    }
+</script>
+
+</body>
+</html>

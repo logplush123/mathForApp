@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सरलीकरण अभ्यास</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4f8; /* Light gray-blue background */
+        }
+        .problem-container {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-correct {
+            color: #10b981; /* Green color */
+        }
+        .result-incorrect {
+            color: #ef4444; /* Red color */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="max-w-2xl w-full bg-white rounded-xl shadow-2xl p-8 space-y-8">
+        <header class="text-center">
+            <h1 class="text-4xl font-bold text-blue-800 mb-2">सरलीकरण (Simplification) अभ्यास</h1>
+            <p class="text-gray-600 text-lg">BODMAS नियमको प्रयोग गर्दै गणितीय समस्याहरू समाधान गर्ने अभ्यास गरौं।</p>
+        </header>
+
+        <section>
+            <h2 class="text-2xl font-semibold text-blue-700 mb-4">उदाहरणहरू:</h2>
+            <div class="problem-container p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400 mb-4">
+                <strong>उदाहरण १:</strong> <code class="bg-gray-200 px-1 rounded">12 + 5 − 3</code><br>
+                <strong>जवाफ:</strong> 14 (पहिले जोड, त्यसपछि घटाउ)
+            </div>
+            <div class="problem-container p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                <strong>उदाहरण २:</strong> <code class="bg-gray-200 px-1 rounded">8 × (2 + 6)</code><br>
+                <strong>जवाफ:</strong> 64 (पहिले कोष्ठक, त्यसपछि गुणा)
+            </div>
+        </section>
+
+        <section class="mt-8">
+            <h2 class="text-2xl font-semibold text-blue-700 mb-4">अभ्यास प्रश्नहरू:</h2>
+            
+            <!-- Problem 1 -->
+            <div class="problem-container flex flex-col md:flex-row items-center justify-between p-4 bg-gray-50 rounded-lg shadow-md mb-4">
+                <span class="text-lg font-medium">7 + 4 × 2 = ?</span>
+                <div class="mt-2 md:mt-0 flex items-center space-x-2">
+                    <input type="number" id="q1" class="w-24 p-2 text-center rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="checkAnswer('q1', 15)" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition duration-300 shadow-lg">जाँच</button>
+                    <div id="r1" class="result text-sm"></div>
+                </div>
+            </div>
+
+            <!-- Problem 2 -->
+            <div class="problem-container flex flex-col md:flex-row items-center justify-between p-4 bg-gray-50 rounded-lg shadow-md mb-4">
+                <span class="text-lg font-medium">(3 + 5) × 2 = ?</span>
+                <div class="mt-2 md:mt-0 flex items-center space-x-2">
+                    <input type="number" id="q2" class="w-24 p-2 text-center rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="checkAnswer('q2', 16)" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition duration-300 shadow-lg">जाँच</button>
+                    <div id="r2" class="result text-sm"></div>
+                </div>
+            </div>
+
+            <!-- Problem 3 -->
+            <div class="problem-container flex flex-col md:flex-row items-center justify-between p-4 bg-gray-50 rounded-lg shadow-md mb-4">
+                <span class="text-lg font-medium">18 ÷ 3 − 2 = ?</span>
+                <div class="mt-2 md:mt-0 flex items-center space-x-2">
+                    <input type="number" id="q3" class="w-24 p-2 text-center rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="checkAnswer('q3', 4)" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition duration-300 shadow-lg">जाँच</button>
+                    <div id="r3" class="result text-sm"></div>
+                </div>
+            </div>
+
+            <!-- Problem 4 -->
+            <div class="problem-container flex flex-col md:flex-row items-center justify-between p-4 bg-gray-50 rounded-lg shadow-md mb-4">
+                <span class="text-lg font-medium">10 + 6 ÷ 2 × 3 = ?</span>
+                <div class="mt-2 md:mt-0 flex items-center space-x-2">
+                    <input type="number" id="q4" class="w-24 p-2 text-center rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="checkAnswer('q4', 19)" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition duration-300 shadow-lg">जाँच</button>
+                    <div id="r4" class="result text-sm"></div>
+                </div>
+            </div>
+            
+            <!-- New Problem 5 -->
+            <div class="problem-container flex flex-col md:flex-row items-center justify-between p-4 bg-gray-50 rounded-lg shadow-md mb-4">
+                <span class="text-lg font-medium">15 - (5 × 2) = ?</span>
+                <div class="mt-2 md:mt-0 flex items-center space-x-2">
+                    <input type="number" id="q5" class="w-24 p-2 text-center rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="checkAnswer('q5', 5)" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition duration-300 shadow-lg">जाँच</button>
+                    <div id="r5" class="result text-sm"></div>
+                </div>
+            </div>
+
+            <!-- New Problem 6 -->
+            <div class="problem-container flex flex-col md:flex-row items-center justify-between p-4 bg-gray-50 rounded-lg shadow-md">
+                <span class="text-lg font-medium">20 ÷ 4 + 3 × 2 = ?</span>
+                <div class="mt-2 md:mt-0 flex items-center space-x-2">
+                    <input type="number" id="q6" class="w-24 p-2 text-center rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="checkAnswer('q6', 11)" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition duration-300 shadow-lg">जाँच</button>
+                    <div id="r6" class="result text-sm"></div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        // This function checks the user's answer and provides feedback.
+        function checkAnswer(qid, correct) {
+            // Get the value from the input field corresponding to the question ID
+            let val = document.getElementById(qid).value;
+            // Get the result division corresponding to the question ID
+            let resultDiv = document.getElementById('r' + qid.slice(1));
+            
+            // Clear any previous result message
+            resultDiv.textContent = '';
+            
+            // Check if the input is empty
+            if (val === '') {
+                resultDiv.textContent = 'कृपया एउटा जवाफ दिनुहोस्।';
+                resultDiv.className = 'result result-incorrect text-sm mt-1';
+                return;
+            }
+
+            // Compare the user's answer with the correct answer
+            if (parseInt(val) === correct) {
+                // If correct, show a success message with animation
+                resultDiv.textContent = 'सही! 🎉';
+                resultDiv.className = 'result result-correct text-sm mt-1 animate-pulse';
+            } else {
+                // If incorrect, show an error message and the correct answer
+                resultDiv.textContent = 'गलत! सही उत्तर: ' + correct;
+                resultDiv.className = 'result result-incorrect text-sm mt-1';
+            }
+        }
+    </script>
+</body>
+</html>

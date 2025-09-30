@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>समय र कार्य - Interactive Practice</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7c3aed; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif;background:linear-gradient(180deg,#071025 0%, #042034 100%);color:#e6eef8;line-height:1.5}
+
+    header{padding:28px 20px;text-align:center}
+    h1{font-size:clamp(20px,3.6vw,32px);margin:0 0 6px;background:linear-gradient(90deg,#fff,#cbd5e1);-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{color:var(--muted);margin:0 0 12px}
+
+    .container{max-width:1100px;margin:18px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg,var(--card),#061020);border-radius:14px;padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .card h2{margin:0 0 8px;color:#eaf2ff}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* formulas */
+    .formula{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+    .pill{background:var(--glass);padding:10px 12px;border-radius:10px;font-weight:600}
+
+    /* animated highlight */
+    .ribbon{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#f97316);color:#fff;font-weight:700;animation:glow 3s ease-in-out infinite}
+    @keyframes glow{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}50%{filter:drop-shadow(0 10px 24px rgba(124,58,237,0.18))}100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
+
+    /* practice UI */
+    .practice-list{display:grid;gap:12px}
+    .practice-item{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:linear-gradient(180deg,var(--glass-2),transparent);border:1px solid rgba(255,255,255,0.02)}
+    .controls{display:flex;gap:8px;align-items:center}
+    input[type="number"], input[type="text"]{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:#e6eef8;width:100%}
+    button.btn{background:linear-gradient(90deg,var(--accent),#f97316);border:none;padding:8px 12px;border-radius:8px;color:#fff;font-weight:700;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .result{font-weight:700}
+    .correct{color:#7ee787}
+    .wrong{color:#ff8b8b}
+
+    /* examples */
+    .example{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small animated helper */
+    .sparkle{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,#fff,#ffd6a5);box-shadow:0 6px 18px rgba(249,115,22,0.12);animation:float 4s infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* progress */
+    .progress{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,#60a5fa,#7c3aed);transition:width .6s ease}
+
+    /* small responsive tweaks */
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>समय र कार्य — सहज व्याख्या र अभ्यास</h1>
+    <p class="lead"> क्षमता निकाल्ने, मिलेर काम गर्दा समय कति लाग्छ र चरणबद्ध समस्याहरू </p>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <h2>आधारभूत सिद्धान्त</h2>
+            <div class="muted">पूर्ण काम = 1 (यानि 100%)</div>
+          </div>
+          <div class="ribbon">दैनिक क्षमता = 1 / समय</div>
+        </div>
+
+        <div style="margin-top:12px" class="small">
+          <p><strong>नियम:</strong> कुनै मान्छेको दैनिक काम गर्ने क्षमता = <span class="pill">1 ÷ (दिन)</span>. यदि A र B सँगै काम गर्छन् भने दैनिक कुल काम = <span class="pill">1/T<sub>A</sub> + 1/T<sub>B</sub></span> र काम पूरा हुन लागेको समय = <span class="pill">1 ÷ (दैनिक कुल काम)</span>.</p>
+
+          <div class="formula">
+            <div class="pill">काम = क्षमता × समय</div>
+            <div class="pill">पूरा काम = 1</div>
+            <div class="pill">अंश काम = क्षमता × समय</div>
+          </div>
+        </div>
+
+        <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:12px 0">
+
+        <h3>उदाहरणहरू</h3>
+        <div class="example small">
+          <strong>उदाहरण 1:</strong> राम 12 दिनमा काम गर्छ, श्याम 18 दिनमा। सँगै कति दिनमा? <br>
+          समाधान (छिटो): रामको दैनिक = 1/12, श्याम = 1/18 → सँगै = 1/12 + 1/18 = 5/36 → समय = 36/5 = 7.2 दिन
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="example small">
+          <strong>उदाहरण 2:</strong> श्यामले आधा काम गरेपछि रामले बाँकी काम गर्ने समय। (राम 9 दिन, श्याम 12 दिन)
+          <div style="margin-top:6px">श्यामको दैनिक = 1/12 → आधा काममा लाग्ने = 0.5 ÷ (1/12) = 6 दिन। बाँकी 0.5 काम राम गर्न, रामको दैनिक = 1/9 → लाग्ने = 0.5 ÷ (1/9) = 4.5 दिन।</div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="muted">सूचना: <span class="sparkle" style="vertical-align:middle;margin-left:8px"></span> पद्धतिगत अभ्यासले गति र सटीकता दुबै बढ्छ।</div>
+      </section>
+
+      <aside class="card">
+        <h2>Practice Area</h2>
+        <div class="muted small">इनपुट भर्नुहोस् र <strong>Check</strong> थिच्नुहोस् — स्वतः जाँच गरिन्छ।</div>
+
+        <div style="margin-top:12px" class="practice-list" id="practiceList">
+
+          <!-- Problem 1 -->
+          <div class="practice-item" data-solution="7.2">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>प्रश्न 1:</strong> राम 12 दिन, श्याम 18 दिन → सँगै कति दिन? (दशमलव)</div>
+              <div class="small muted">कठिनाई: ★</div>
+            </div>
+            <div class="controls">
+              <input type="number" step="any" placeholder="उ: 7.2" class="ans" />
+              <button class="btn" onclick="check(this)">Check</button>
+              <button class="ghost" onclick="showSolution(this)">Solution</button>
+            </div>
+            <div class="result small"></div>
+          </div>
+
+          <!-- Problem 2 -->
+          <div class="practice-item" data-solution="4.5">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>प्रश्न 2:</strong> श्यामले आधा काम गरेपछि रामले बाँकी आधा काम गर्न कति दिन लाग्छ? (राम 9, श्याम 12)</div>
+              <div class="small muted">कठिनाई: ★★</div>
+            </div>
+            <div class="controls">
+              <input type="number" step="any" placeholder="उ: 4.5" class="ans" />
+              <button class="btn" onclick="check(this)">Check</button>
+              <button class="ghost" onclick="showSolution(this)">Solution</button>
+            </div>
+            <div class="result small"></div>
+          </div>
+
+          <!-- Problem 3 -->
+          <div class="practice-item" data-solution="36/5">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>प्रश्न 3:</strong> दुई जनाले मिलेर काम 18 दिनमा गर्छन्। यदि पहिलो 30 दिनमा गर्छ भने दोस्रो कति दिनमा गर्छ? (दशमलव वा भिन्न स्वीकार्य)</div>
+              <div class="small muted">कठिनाई: ★★★</div>
+            </div>
+            <div class="controls">
+              <input type="text" placeholder="उ: 20 या 36/5" class="ans" />
+              <button class="btn" onclick="check(this)">Check</button>
+              <button class="ghost" onclick="showSolution(this)">Solution</button>
+            </div>
+            <div class="result small"></div>
+          </div>
+
+          <!-- Problem 4 -->
+          <div class="practice-item" data-solution="?">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><strong>प्रश्न 4:</strong> (Challenge) तीन जनाले 10 दिनमा काम पूरा गर्छन्। पहिलो 15 दिनमा गर्छ भने बाँकी दुईले सँगै कति दिनमा गर्छन्?</div>
+              <div class="small muted">कठिनाई: ★★★★</div>
+            </div>
+            <div class="controls">
+              <input type="text" placeholder="उ: 12.5" class="ans" />
+              <button class="btn" onclick="check(this)">Check</button>
+              <button class="ghost" onclick="showSolution(this)">Solution</button>
+            </div>
+            <div class="result small"></div>
+          </div>
+
+        </div>
+
+        <div style="height:12px"></div>
+        <div>
+          <div class="muted small">प्रगति</div>
+          <div class="progress" style="margin-top:6px"><div class="bar" id="progressBar"></div></div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div style="display:flex;gap:8px;justify-content:space-between;align-items:center">
+          <button class="ghost" onclick="resetAll()">Reset</button>
+          <button class="btn" onclick="autoFillHints()">Fill Hints</button>
+        </div>
+
+      </aside>
+    </div>
+
+    <section style="margin-top:18px" class="card">
+      <h2>समाधान विधि — चरणबद्ध</h2>
+      <ol class="small">
+        <li>कामलाई 1 मान्नुहोस् (पूर्ण काम = 1)।</li>
+        <li>प्रत्येक व्यक्तिको दैनिक क्षमता = 1 ÷ (दिन) निकाल्नुहोस्।</li>
+        <li>यदि धेरैले सँगै गर्छन् भने: दैनिक कुल = योग (1/T₁ + 1/T₂ + ...)।</li>
+        <li>समय = 1 ÷ (दैनिक कुल)।</li>
+        <li>कुनैले अंश काम गरेपछि बाँकी काम = 1 − (अंश)। बाँकी कामलाई सम्बन्धित व्यक्तिको क्षमता/divide गरेर दिन पत्ता लगाउनुहोस्।</li>
+      </ol>
+
+      
+    </section>
+
+  </main>
+
+  <footer>
+    समय र कार्य  *** शुभ अध्यन ***
+  </footer>
+
+  <script>
+    // small helper utilities
+    function normalizeNumber(x){
+      if (x === null || x === undefined) return null;
+      const n = Number(x);
+      return Number.isFinite(n) ? Math.round(n*1000)/1000 : null; // round to 3 decimals
+    }
+
+    function fractionToDecimal(str){
+      // accept forms like '36/5' -> decimal
+      if (!str) return null;
+      str = str.trim();
+      if (/^\d+\/?\d*$/.test(str) && str.includes('/')){
+        const [a,b] = str.split('/').map(Number);
+        if (b && a!=null) return a/b;
+      }
+      const num = Number(str);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function check(btn){
+      const item = btn.closest('.practice-item');
+      const input = item.querySelector('.ans');
+      const result = item.querySelector('.result');
+      const provided = input.value.trim();
+      if(!provided){ result.innerHTML = '<span class="wrong">कृपया उत्तर दिनुहोस्।</span>'; return }
+
+      const solutionAttr = item.getAttribute('data-solution');
+      // special handling for problems where solution is computed
+      let correct = false;
+      // Problem identification by position (quick & practical)
+      const idx = Array.from(document.querySelectorAll('.practice-item')).indexOf(item);
+
+      if(idx===0){ // Q1: ram12 shyam18 -> 36/5 = 7.2
+        const ans = normalizeNumber(provided);
+        correct = (ans !== null && Math.abs(ans - 7.2) < 0.001);
+        result.innerHTML = correct ? '<span class="correct">सही! उत्तर: 7.2 दिन</span>' : '<span class="wrong">गलत — सही उत्तर: 7.2 दिन</span>';
+      } else if(idx===1){ // Q2 -> 4.5
+        const ans = normalizeNumber(provided);
+        correct = (ans !== null && Math.abs(ans - 4.5) < 0.001);
+        result.innerHTML = correct ? '<span class="correct">सही! उत्तर: 4.5 दिन</span>' : '<span class="wrong">गलत — सही उत्तर: 4.5 दिन</span>';
+      } else if(idx===2){ // Q3: two people 18 days together, first 30 -> find second
+        // Let T2 = x. 1/30 + 1/x = 1/18 -> 1/x = 1/18 - 1/30 = (5-3)/90 = 2/90 = 1/45 -> x=45
+        // Wait compute: 1/18 - 1/30 = (5-3)/90 = 2/90 = 1/45 => x=45
+        // So second person takes 45 days. (I mis-remembered earlier 36/5; correct is 45.)
+        // Accept decimal or fraction or integer.
+        let ansNum = fractionToDecimal(provided) ?? Number(provided);
+        if(ansNum !== null && Number.isFinite(ansNum)){
+          correct = Math.abs(ansNum - 45) < 0.001;
+        }
+        // also accept '45' as string
+        result.innerHTML = correct ? '<span class="correct">सही! दोस्रोले 45 दिनमा गर्छ।</span>' : '<span class="wrong">गलत — सही उत्तर: 45 दिन</span>';
+      } else if(idx===3){ // Q4: three people 10 days, first 15 -> find combined time of other two
+        // total daily = 1/10. first daily = 1/15. remaining daily = 1/10 - 1/15 = (3-2)/30 = 1/30 => time for other two together = 30 days.
+        let ansNum = fractionToDecimal(provided) ?? Number(provided);
+        if(ansNum !== null && Number.isFinite(ansNum)){
+          correct = Math.abs(ansNum - 30) < 0.001;
+        }
+        result.innerHTML = correct ? '<span class="correct">सही! बाँकी दुईले सँगै 30 दिनमा गर्छन्।</span>' : '<span class="wrong">गलत — सही उत्तर: 30 दिन</span>';
+      }
+
+      updateProgress();
+    }
+
+    function showSolution(btn){
+      const item = btn.closest('.practice-item');
+      const idx = Array.from(document.querySelectorAll('.practice-item')).indexOf(item);
+      const res = item.querySelector('.result');
+      if(idx===0) res.innerHTML = '<span class="muted">विस्तृत: 1/12 + 1/18 = 5/36 → समय = 1/(5/36) = 36/5 = 7.2 दिन</span>';
+      if(idx===1) res.innerHTML = '<span class="muted">विस्तृत: श्यामले आधा काममा 6 दिन लाग्छ (0.5 ÷ 1/12). बाँकी 0.5 काम रामले: 0.5 ÷ 1/9 = 4.5 दिन</span>';
+      if(idx===2) res.innerHTML = '<span class="muted">विस्तृत: 1/30 + 1/x = 1/18 → 1/x = 1/18 − 1/30 = 1/45 → x = 45 दिन</span>';
+      if(idx===3) res.innerHTML = '<span class="muted">विस्तृत: कुल दैनिक = 1/10. पहिलोको = 1/15. बाँकी = 1/10 − 1/15 = 1/30 → समय = 1/(1/30) = 30 दिन</span>';
+    }
+
+    function updateProgress(){
+      const items = Array.from(document.querySelectorAll('.practice-item'));
+      let solved=0; items.forEach(it=>{const r=it.querySelector('.result').textContent||''; if(r.includes('सही')) solved++;});
+      const pct = Math.round((solved/items.length)*100);
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function resetAll(){
+      document.querySelectorAll('.practice-item').forEach(it=>{it.querySelector('.ans').value=''; it.querySelector('.result').innerHTML='';});
+      updateProgress();
+    }
+
+    function autoFillHints(){
+      // fills input with hints but does not mark correct until checked
+      const items = document.querySelectorAll('.practice-item');
+      items.forEach((it,idx)=>{
+        const inp = it.querySelector('.ans');
+        if(idx===0) inp.value = '7.2';
+        if(idx===1) inp.value = '4.5';
+        if(idx===2) inp.value = '45';
+        if(idx===3) inp.value = '30';
+      });
+    }
+
+    // keyboard: Enter on input triggers check
+    document.addEventListener('keydown', function(e){
+      if(e.key==='Enter'){
+        const el = document.activeElement;
+        if(el && el.classList.contains('ans')){
+          const btn = el.closest('.practice-item').querySelector('button.btn');
+          btn.click();
+        }
+      }
+    });
+
+  </script>
+</body>
+</html>

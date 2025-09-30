@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>प्रतिशत — Interactive Guide</title>
+<style>
+:root{--bg1:#ffecd2;--bg2:#fcb69f;--card:#ffffff;--ink:#0b1220;--muted:#475569;--accent:#ef4444;--ok:#10b981}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Noto Sans', sans-serif}
+body{background:linear-gradient(135deg,var(--bg1),var(--bg2));padding:20px;color:var(--ink)}
+.container{max-width:1100px;margin:0 auto}
+.header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.logo{background:#fff;padding:8px 12px;border-radius:12px;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+h1{margin:0;font-size:28px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 10px 30px rgba(2,6,23,.08)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:260px}
+.small{font-size:13px;color:var(--muted)}
+.k{font-family:ui-monospace,monospace;background:#f1f5f9;padding:4px 8px;border-radius:8px}
+.btn{cursor:pointer;border:none;padding:10px 12px;border-radius:10px;font-weight:700}
+.btn.primary{background:#111827;color:white}
+.input{width:100%;padding:10px;border-radius:10px;border:1px solid #e6eef8}
+.table{width:100%;border-collapse:collapse;margin-top:8px}
+.table td,.table th{padding:8px;border-bottom:1px solid #f1f5f9}
+.examples li{margin:8px 0}
+.answer{background:#f8fafc;padding:10px;border-radius:10px;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:18px 0}
+#confetti{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="container">
+  <div class="header">
+    <div class="logo">% GUIDE</div>
+    <div>
+      <h1>प्रतिशत (Percentage) — सरल र विस्तृत</h1>
+      <div class="small">परिभाषा, रूपान्तरण, अभ्यास र क्याल्कुलेटर</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>प्रतिशत के हो?</h2>
+    <p class="small">प्रतिशत भनेको "१०० मा कति" हो — कुनै भागको १०० मा माप। चिन्ह: <strong>%</strong></p>
+    <div class="row">
+      <div class="col">
+        <h3>सूत्रहरू</h3>
+        <ul>
+          <li>प्रतिशत = (भाग ÷ कुल) × 100</li>
+          <li>प्रतिशत → दशमलव = प्रतिशत ÷ 100</li>
+          <li>दशमलव → प्रतिशत = दशमलव × 100</li>
+          <li>प्रतिशत → भिन्न = प्रतिशत/100 (र सरल बनाउने)</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>छिटो उदाहरण</h3>
+        <ul class="examples">
+          <li>15 ÷ 20 × 100 = 75% (यदि 20 प्रश्नमध्ये 15 सहि भए)</li>
+          <li>40% = 0.4 (दशमलव)</li>
+          <li>75% = 75/100 = 3/4 (भिन्न)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>रूपान्तरण तालिका</h2>
+    <table class="table">
+      <tr><th>From</th><th>To</th><th>Example</th></tr>
+      <tr><td>प्रतिशत</td><td>दशमलव</td><td>40% → 0.4</td></tr>
+      <tr><td>प्रतिशत</td><td>भिन्न</td><td>75% → 75/100 → 3/4</td></tr>
+      <tr><td>दशमलव</td><td>प्रतिशत</td><td>0.25 → 25%</td></tr>
+      <tr><td>भिन्न</td><td>प्रतिशत</td><td>2/5 → 0.4 → 40%</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>क्याल्कुलेटर</h2>
+    <div class="row">
+      <div class="col">
+        <label>भाग (Part)</label>
+        <input id="part" class="input" type="number" placeholder="जस्तै 15" />
+      </div>
+      <div class="col">
+        <label>कुल (Whole)</label>
+        <input id="whole" class="input" type="number" placeholder="जस्तै 20" />
+      </div>
+      <div style="width:100%"></div>
+      <button id="btnCalc" class="btn primary">प्रतिशत निकाल्नुहोस्</button>
+      <div id="out1" class="answer">नतिजा यहाँ देखिन्छ...</div>
+    </div>
+    <hr style="margin:12px 0" />
+    <div class="row">
+      <div class="col">
+        <label>प्रतिशत (या दशमलव)</label>
+        <input id="pctIn" class="input" placeholder="जस्तै 40% वा 0.4" />
+      </div>
+      <div style="width:100%"></div>
+      <button id="btnConv" class="btn">रूपान्तरण</button>
+      <div id="out2" class="answer">रूपान्तरण नतिजा...</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>प्रैक्टिस समस्याहरू</h2>
+    <ol>
+      <li>30% लाई दशमलव र भिन्नमा रूपान्तरण गर्नुहोस्।</li>
+      <li>0.2 लाई प्रतिशत र भिन्नमा रूपान्तरण गर्नुहोस्।</li>
+      <li>5/8 लाई दशमलव र प्रतिशतमा रूपान्तरण गर्नुहोस्।</li>
+      <li>12.5% लाई दशमलव र भिन्नमा रूपान्तरण गर्नुहोस्।</li>
+      <li>एउटा छात्रले 80 प्रश्नमध्ये 60 सहि गरे। सही प्रतिशत कति?</li>
+      <li>एउटा वस्तुमा 25% छुट छ; मूल्य रु 800 → छुटपछि कति?</li>
+    </ol>
+    <div style="margin-top:8px"><button id="showAns" class="btn">सही उत्तर देखाउनुस्</button></div>
+    <div id="answers" style="margin-top:8px;display:none" class="answer"></div>
+  </section>
+
+  <footer>शुभ अध्यन</footer>
+</div>
+<script>
+const fmt=(x)=>{ if(Number.isFinite(x)) return (Math.round(x*100)/100).toString(); return x };
+function confetti(){const c=document.getElementById('confetti');const ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let pieces=[];for(let i=0;i<100;i++){pieces.push({x:Math.random()*c.width,y:Math.random()*-c.height,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:3+Math.random()*6,color:`hsl(${Math.random()*360},80%,60%)`})}
+let t=0;function anim(){ctx.clearRect(0,0,c.width,c.height);for(const p of pieces){p.x+=p.vx; p.y+=p.vy; ctx.fillStyle=p.color; ctx.fillRect(p.x,p.y,p.r,p.r)} t++; if(t<140) requestAnimationFrame(anim); else ctx.clearRect(0,0,c.width,c.height)}anim();}
+
+document.getElementById('btnCalc').addEventListener('click',()=>{
+ const p=parseFloat(document.getElementById('part').value); const w=parseFloat(document.getElementById('whole').value); const out=document.getElementById('out1');
+ if(!isFinite(p)||!isFinite(w)||w===0){ out.textContent='कृपया सही मान लेख्नुहोस् (Whole ≠ 0).'; return }
+ const pct=(p/w)*100; out.innerHTML=`${p} ÷ ${w} × 100 = <strong>${fmt(pct)}%</strong>`; confetti();
+});
+
+document.getElementById('btnConv').addEventListener('click',()=>{
+ const v=document.getElementById('pctIn').value.trim(); const out=document.getElementById('out2');
+ if(v.endsWith('%')){ const num=parseFloat(v.slice(0,-1)); if(!isFinite(num)){ out.textContent='Invalid'; return } const dec=num/100; const frac=num+"/100"; out.innerHTML=`${num}% → दशमलव: <strong>${fmt(dec)}</strong> | भिन्न: <strong>${frac}</strong>`; }
+ else{ const num=parseFloat(v); if(!isFinite(num)){ out.textContent='Invalid'; return } if(num>1){ out.innerHTML=`यदि ${num} लाई प्रतिशत मानियो भने: <strong>${fmt(num*100)}%</strong>` } else { out.innerHTML=`दशमलव ${num} → प्रतिशत: <strong>${fmt(num*100)}%</strong>` } }
+});
+
+document.getElementById('showAns').addEventListener('click',()=>{
+ const a=`1) 30% → 0.3 ; भिन्न 30/100 = 3/10\n2) 0.2 → 20% ; भिन्न 1/5\n3) 5/8 = 0.625 → 62.5%\n4) 12.5% → 0.125 ; भिन्न 12.5/100 = 1/8\n5) 60/80 ×100 = 75%\n6) 25% छुटले रु 800 → छुट = 200 ; नयाँ मूल्य = रु 600`;
+ const el=document.getElementById('answers'); el.style.display='block'; el.textContent=a; confetti();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भिन्न – दशमलव – प्रतिशत Interactive Guide</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #fceabb, #f8b500);
+        color: #333;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+    h1 {
+        background: #ff9800;
+        color: white;
+        padding: 15px;
+        margin: 0;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    section {
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 15px;
+        background: white;
+        max-width: 800px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        animation: fadeIn 1s ease-in-out;
+    }
+    h2 {
+        color: #e65100;
+    }
+    .example {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .card {
+        background: #ffecb3;
+        padding: 15px;
+        border-radius: 10px;
+        width: 150px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        transition: transform 0.3s;
+    }
+    .card:hover {
+        transform: scale(1.05);
+    }
+    .conversion {
+        background: #fff3e0;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+    input {
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        padding: 8px 15px;
+        background: #ff9800;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #e65100;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+<body>
+
+<h1>भिन्न – दशमलव – प्रतिशत </h1>
+
+<section>
+    <h2>1️⃣ भिन्न भनेको के हो?</h2>
+    <p>भिन्न भनेको पूरा वस्तुको टुक्रा हो।</p>
+    <p>उदाहरण: 1/2 = आधा, 3/4 = चारमा तीन भाग।</p>
+    <div class="example">
+        <div class="card">1/2 ➡ 0.5 ➡ 50%</div>
+        <div class="card">3/4 ➡ 0.75 ➡ 75%</div>
+    </div>
+</section>
+
+<section>
+    <h2>2️⃣ दशमलव भनेको के हो?</h2>
+    <p>दशमलव भनेको भिन्नलाई बिन्दु (.) को प्रयोग गरेर लेख्ने तरिका हो।</p>
+    <div class="example">
+        <div class="card">1/4 = 0.25</div>
+        <div class="card">2/5 = 0.4</div>
+    </div>
+</section>
+
+<section>
+    <h2>3️⃣ प्रतिशत भनेको के हो?</h2>
+    <p>प्रतिशत भनेको “१०० मा कति” भन्ने हो। % चिन्हले देखाइन्छ।</p>
+    <div class="example">
+        <div class="card">0.5 = 50%</div>
+        <div class="card">0.25 = 25%</div>
+    </div>
+</section>
+
+<section class="conversion">
+    <h2>🔄 रूपान्तरण टुल</h2>
+    <input type="number" id="num" placeholder="हर (p)">
+    <input type="number" id="den" placeholder="छ (q)">
+    <button onclick="fractionToAll()">भिन्न → दशमलव & %</button>
+    <p id="result"></p>
+</section>
+
+<section>
+    <h2>🧠 अभ्यास</h2>
+    <p>3/5 = ? दशमलव, ? %</p>
+    <input type="text" id="quiz1" placeholder="दशमलव">
+    <input type="text" id="quiz2" placeholder="%">
+    <button onclick="checkQuiz()">उत्तर जाँच</button>
+    <p id="feedback"></p>
+</section>
+
+<script>
+function fractionToAll() {
+    let p = parseFloat(document.getElementById("num").value);
+    let q = parseFloat(document.getElementById("den").value);
+    if (!p || !q) {
+        document.getElementById("result").innerHTML = "कृपया दुवै मान हाल्नुहोस्!";
+        return;
+    }
+    let decimal = p / q;
+    let percent = decimal * 100;
+    document.getElementById("result").innerHTML = `दशमलव = ${decimal.toFixed(3)}, प्रतिशत = ${percent.toFixed(2)}%`;
+}
+
+function checkQuiz() {
+    let ans1 = document.getElementById("quiz1").value.trim();
+    let ans2 = document.getElementById("quiz2").value.trim();
+    if (ans1 == "0.6" && (ans2 == "60" || ans2 == "60%")) {
+        document.getElementById("feedback").innerHTML = "✅ सही! 🎉";
+        confettiEffect();
+    } else {
+        document.getElementById("feedback").innerHTML = "❌ फेरि प्रयास गर्नुहोस्!";
+    }
+}
+
+function confettiEffect() {
+    const duration = 1 * 1000;
+    const end = Date.now() + duration;
+    (function frame() {
+        confetti({
+            particleCount: 4,
+            startVelocity: 20,
+            spread: 360,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }());
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+</body>
+</html>
